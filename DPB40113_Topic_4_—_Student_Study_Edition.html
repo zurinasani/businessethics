@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>DPB40113 Topic 4 — Corporate Governance &amp; Corporate Social Responsibility</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-label: 'Inter', system-ui, -apple-system, sans-serif;
+
+      /* Shape (Charter squared corners) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #2d5a4a;
+      --positive-surface: #e7efe9;
+      --warning: #8a6a35;
+      --error-surface: #f5e6e6;
+      --on-navy-muted: #d6d9e2;
+      --on-navy-brass: #d4b98c;
+      --primary-hover: #0d1629;
+      --focus: #14213d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .title-band :focus-visible {
+      outline: 2px solid var(--on-navy-brass);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--tertiary);
+      display: inline-block;
+    }
+
+    /* Treatment 1 & 2: Full-bleed Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+    .title-band .kicker {
+      color: var(--on-navy-brass);
+      margin-bottom: var(--space-sm);
+    }
+    .title-band h1 {
+      font-size: var(--display-size);
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      max-width: 24ch;
+    }
+    .title-band .lede {
+      color: var(--on-navy-muted);
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      margin-top: var(--space-md);
+      max-width: 62ch;
+    }
+    .title-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      align-items: center;
+    }
+    .stamp-tag-dark {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-navy-brass);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Summary Figures Row */
+    .figures-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Treatment 3 & 4: Figure Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta.is-positive { color: var(--positive); }
+    .figure-delta.is-error { color: var(--error); }
+
+    /* Slide Deck Index Bar */
+    .deck-nav-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .deck-nav-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .deck-nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .deck-index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-xs);
+    }
+    .deck-index-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .deck-index-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .deck-index-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--outline);
+      font-weight: 600;
+    }
+    .deck-index-btn.is-reviewed .slide-status-dot {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+    .slide-num {
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-right: var(--space-xs);
+    }
+    .slide-status-dot {
+      width: 8px;
+      height: 8px;
+      flex-shrink: 0;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: transparent;
+    }
+
+    /* Buttons (Charter: 2px corners, navy primary or 1px navy outline secondary) */
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .btn-toggle.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Study Slide Section */
+    .study-slide {
+      padding-top: var(--space-sm);
+      scroll-margin-top: var(--space-lg);
+    }
+    /* Treatment 5: Brass Section Rule */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-head-title-wrap {
+      flex: 1 1 320px;
+    }
+    .section-head h2 {
+      font-size: var(--headline-size);
+      margin-top: var(--space-xs);
+    }
+    .slide-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .review-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .review-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .review-btn.is-reviewed {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Stamps & Tags */
+    .stamp-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: transparent;
+    }
+    .stamp-tag.is-green {
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .stamp-tag.is-error {
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* Layouts: Asymmetric 2-col & Adaptive Grids */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-grid-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    /* Leaf Panels & Ruled Lists */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .cream-band {
+      background: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .quote-block {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+    }
+    .quote-block blockquote {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+    .quote-cite {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      line-height: 1.55;
+    }
+
+    .ruled-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ruled-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      display: flex;
+      gap: var(--space-md);
+      align-items: baseline;
+    }
+    .ruled-list li:last-child { border-bottom: none; }
+    .ruled-num {
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+      font-size: var(--subhead-size);
+      flex-shrink: 0;
+      min-width: 1.75rem;
+    }
+
+    /* Interactive Switcher Row */
+    .switcher-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Tables (Charter: no vertical lines, high-cream header, hairlines, brass rule totals) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--body-size);
+    }
+    table.charter-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    table.charter-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    table.charter-table tr:last-child td { border-bottom: none; }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Interactive SVG Containers */
+    .svg-stage {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-interactive-node:hover {
+      opacity: 0.88;
+    }
+
+    /* Criteria Numbered Steps */
+    .criteria-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .criteria-head {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .criteria-index {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    /* Utilitarian Flow Chain */
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .chain-step {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .chain-step-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Quiz Styling */
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .quiz-card.is-hidden { display: none; }
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-q-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-surface);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-incorrect {
+      background: var(--error-surface);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-opt-letter {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--outline);
+      background: var(--surface-container);
+      font-size: var(--body-size);
+      border-radius: var(--rounded);
+    }
+    .quiz-feedback.is-correct {
+      border-left-color: var(--positive);
+      background: var(--positive-surface);
+    }
+    .quiz-feedback.is-incorrect {
+      border-left-color: var(--error);
+      background: var(--error-surface);
+    }
+
+    /* Footer */
+    .study-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .asymmetric-grid,
+      .asymmetric-grid-reverse {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .title-band-inner { padding: 0; }
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .section-head { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-bleed Navy Title Band (Charter signature) -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <span class="kicker">DPB40113 · Business Ethics · Topic 4</span>
+      <h1>Corporate Governance &amp; Corporate Social Responsibility</h1>
+      <p class="lede">An independent student study deck and revision guide covering governance frameworks, historical corporate failures, Carroll's CSR Pyramid, Bowie's Kantian moral minimum, and stakeholder accountability.</p>
+      <div class="title-meta-row">
+        <span class="stamp-tag-dark">Student Self-Study Edition</span>
+        <span class="stamp-tag-dark">12 Structured Study Slides</span>
+        <span class="stamp-tag-dark">10-Question Self-Check Quiz</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Study Progress Figures -->
+    <section aria-label="Study progress summary" class="figures-row">
+      <div class="figure-card">
+        <div class="figure-label">Slides Reviewed</div>
+        <div class="figure-value" id="stat-reviewed">0 / 12</div>
+        <div class="figure-delta" id="stat-reviewed-note">Mark each slide as you revise</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">CSR Models Covered</div>
+        <div class="figure-value">3 Frameworks</div>
+        <div class="figure-delta">Classical · Moral Minimum · Stakeholder</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">Self-Check Mastery</div>
+        <div class="figure-value" id="stat-quiz-score">0 / 10</div>
+        <div class="figure-delta" id="stat-quiz-note">Complete Slide 12 to test recall</div>
+      </div>
+    </section>
+
+    <!-- Slide Deck Quick-Jump Index -->
+    <nav class="deck-nav-panel" aria-label="Slide deck navigation">
+      <div class="deck-nav-header">
+        <div>
+          <span class="kicker">Slide Deck Index</span>
+          <div style="font-size: var(--body-size); color: var(--on-surface-variant); margin-top: var(--space-xs);">Jump directly to any study slide or step sequentially through the deck.</div>
+        </div>
+        <div class="deck-nav-controls">
+          <button type="button" class="btn btn-secondary" id="btn-prev-slide" onclick="stepSlide(-1)">Previous Slide</button>
+          <button type="button" class="btn btn-primary" id="btn-next-slide" onclick="stepSlide(1)">Next Slide</button>
+        </div>
+      </div>
+      <div class="deck-index-grid" id="deck-index-grid">
+        <button type="button" class="deck-index-btn is-active" data-slide-target="slide-01" onclick="jumpToSlide('slide-01')"><span><span class="slide-num">01</span>Overview</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-02" onclick="jumpToSlide('slide-02')"><span><span class="slide-num">02</span>Governance</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-03" onclick="jumpToSlide('slide-03')"><span><span class="slide-num">03</span>Scandals</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-04" onclick="jumpToSlide('slide-04')"><span><span class="slide-num">04</span>Parties &amp; Ethics</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-05" onclick="jumpToSlide('slide-05')"><span><span class="slide-num">05</span>Five Criteria</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-06" onclick="jumpToSlide('slide-06')"><span><span class="slide-num">06</span>CSR &amp; Drivers</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-07" onclick="jumpToSlide('slide-07')"><span><span class="slide-num">07</span>Carroll Pyramid</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-08" onclick="jumpToSlide('slide-08')"><span><span class="slide-num">08</span>Classical Model</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-09" onclick="jumpToSlide('slide-09')"><span><span class="slide-num">09</span>Moral Minimum</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-10" onclick="jumpToSlide('slide-10')"><span><span class="slide-num">10</span>Stakeholders</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-11" onclick="jumpToSlide('slide-11')"><span><span class="slide-num">11</span>Legitimacy</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+        <button type="button" class="deck-index-btn" data-slide-target="slide-12" onclick="jumpToSlide('slide-12')"><span><span class="slide-num">12</span>Self-Check Quiz</span><span class="slide-status-dot" aria-hidden="true"></span></button>
+      </div>
+    </nav>
+
+    <!-- SLIDE 01: OVERVIEW -->
+    <section id="slide-01" class="study-slide" aria-labelledby="h-slide-01">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 01 · Learning Outcomes</span>
+          <h2 id="h-slide-01">Three Core Pillars of Topic 4</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-01" onclick="toggleSlideReview('slide-01')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <p>At the completion of Topic 4, you should be able to explain how corporations are governed internally, how they discharge their social obligations externally, and how the stakeholder model balances competing interests.</p>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="leaf-panel">
+          <span class="stamp-tag">Objective 01</span>
+          <h3 style="margin-top: var(--space-sm);">Concept of Corporate Governance</h3>
+          <ul class="clean-list">
+            <li>Identify the parties and structural elements in corporate governance.</li>
+            <li>Determine the ethical aspects of corporate governance.</li>
+            <li>Explain the five criteria required to achieve good corporate governance.</li>
+          </ul>
+        </article>
+        <article class="leaf-panel">
+          <span class="stamp-tag">Objective 02</span>
+          <h3 style="margin-top: var(--space-sm);">Corporate Social Responsibility</h3>
+          <ul class="clean-list">
+            <li>Understand the dimensions and scope of corporate social responsibility (CSR).</li>
+            <li>Describe the four components of CSR (Carroll's 1991 Pyramid).</li>
+            <li>Identify drivers and practical activities related to CSR.</li>
+          </ul>
+        </article>
+        <article class="leaf-panel">
+          <span class="stamp-tag">Objective 03</span>
+          <h3 style="margin-top: var(--space-sm);">Clarify the Stakeholder Model</h3>
+          <ul class="clean-list">
+            <li>Define the stakeholder model and contrast it with shareholder-only views.</li>
+            <li>Determine the specific member groups within the stakeholder model and corporate duties toward each.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: CORPORATE GOVERNANCE DEFINITIONS & PERSPECTIVES -->
+    <section id="slide-02" class="study-slide" aria-labelledby="h-slide-02">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 02 · Foundations of Governance</span>
+          <h2 id="h-slide-02">Directing, Controlling, and Balancing Stakeholder Interests</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-02" onclick="toggleSlideReview('slide-02')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="two-col-equal">
+        <div class="quote-block">
+          <blockquote>"The way in which organizations are directed and controlled."</blockquote>
+          <div class="quote-cite">Cadbury (1992)</div>
+        </div>
+        <div class="quote-block">
+          <blockquote>"The process by which corporations are made responsive to the rights and wishes of stakeholders."</blockquote>
+          <div class="quote-cite">Demb &amp; Neubauer (1992)</div>
+        </div>
+      </div>
+
+      <div class="leaf-panel" style="margin-top: var(--space-lg);">
+        <div class="switcher-row" role="group" aria-label="Compare corporate governance perspectives">
+          <button type="button" class="btn btn-secondary btn-toggle is-selected" id="gov-btn-broad" onclick="setGovPerspective('broad')">Broad Framework Perspective</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="gov-btn-shareholder" onclick="setGovPerspective('shareholder')">Shareholder Perspective</button>
+        </div>
+        <div id="gov-perspective-panel">
+          <h3>Framework of Rules and Practices</h3>
+          <p>Corporate governance is the <strong>framework of rules and practices</strong> by which a board of directors ensures <strong>accountability, fairness, and transparency</strong> in a company's relationship with all its stakeholders—including financiers, customers, management, employees, government, and the community.</p>
+          <p>It is concerned with practices and procedures designed to ensure a company runs so that it achieves its objectives (such as maximizing owner wealth), subject to ethical behavior, compliance with laws and regulations, and regard for other groups with an interest in what the company does.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: CORPORATE SCANDALS & DISASTERS -->
+    <section id="slide-03" class="study-slide" aria-labelledby="h-slide-03">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 03 · Case Evidence of Governance Collapse</span>
+          <h2 id="h-slide-03">Enron (2001) and BP Deepwater Horizon (2010)</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-03" onclick="toggleSlideReview('slide-03')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="figures-row">
+        <div class="figure-card">
+          <div class="figure-label">Enron Bankruptcy (2001)</div>
+          <div class="figure-value">$63 billion</div>
+          <div class="figure-delta is-error">Supposed assets; world's biggest bankruptcy at the time</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Deepwater Horizon Spill (2010)</div>
+          <div class="figure-value">87 Days · 5M Barrels</div>
+          <div class="figure-delta is-error">Biggest-in-history marine oil spill in the Gulf of Mexico</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">BP Financial &amp; Legal Penalties</div>
+          <div class="figure-value">$40B+ Damages</div>
+          <div class="figure-delta is-error">Fines &gt;$4B (by 2013) + 11 counts of manslaughter</div>
+        </div>
+      </div>
+
+      <div class="two-col-equal" style="margin-top: var(--space-lg);">
+        <article class="leaf-panel">
+          <span class="stamp-tag is-error">Case Study 01 · Financial Fraud</span>
+          <h3 style="margin-top: var(--space-sm);">Enron &amp; Arthur Andersen (2001)</h3>
+          <ul class="clean-list">
+            <li><strong>What happened:</strong> The US energy giant collapsed into the world's largest bankruptcy in 2001 despite reporting supposed assets of $63 billion.</li>
+            <li><strong>Governance breakdown:</strong> Fraudulent accounting orchestrated by the chairman and several directors, combined with the negligence of external auditors <strong>Arthur Andersen</strong> (then one of the world's major five accounting firms).</li>
+            <li><strong>Consequence:</strong> Arthur Andersen also folded as a direct consequence of the scandal, demonstrating how auditor failure destroys trust across entire capital markets.</li>
+          </ul>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="stamp-tag is-error">Case Study 02 · Operational &amp; Ethical Failure</span>
+          <h3 style="margin-top: var(--space-sm);">BP Deepwater Horizon Disaster (2010)</h3>
+          <ul class="clean-list">
+            <li><strong>What happened:</strong> Explosion and sinking of the Deepwater Horizon oil rig in the Mexican Gulf caused worker fatalities and an 87-day, 5-million-barrel oil spill.</li>
+            <li><strong>Governance breakdown:</strong> BP was convicted of <strong>11 counts of manslaughter</strong> and other crimes related to the disaster, including <strong>lying to the US Congress</strong>.</li>
+            <li><strong>Consequence:</strong> Fines exceeding $4bn (continuing to climb in 2013) and criminal/civil damages plus compensation exceeding $40bn. Utterly catastrophic for the local ecosystem, economy, and BP's standing.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="cream-band" style="margin-top: var(--space-lg);">
+        <span class="kicker">Diagnostic Revision Check</span>
+        <div class="switcher-row" style="margin-top: var(--space-sm);" role="group" aria-label="Inspect governance failure lessons">
+          <button type="button" class="btn btn-secondary btn-toggle is-selected" id="scandal-btn-integrity" onclick="setScandalLens('integrity')">Loss of Integrity &amp; Transparency</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="scandal-btn-accountability" onclick="setScandalLens('accountability')">Failure of Accountability</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="scandal-btn-risk" onclick="setScandalLens('risk')">Breakdown in Risk &amp; Oversight</button>
+        </div>
+        <p id="scandal-lens-text"><strong>Integrity &amp; Transparency:</strong> Enron concealed true liabilities through fraudulent accounting, while BP misled the US Congress regarding the disaster. Both violated the duty to provide truthful, accurate disclosures.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: PARTIES, ETHICAL ASPECTS & ADVANTAGES -->
+    <section id="slide-04" class="study-slide" aria-labelledby="h-slide-04">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 04 · Actors, Ethical Pillars &amp; Rights</span>
+          <h2 id="h-slide-04">Parties Involved, Ethical Aspects, and Stakeholder Protection</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-04" onclick="toggleSlideReview('slide-04')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div class="svg-stage">
+          <div class="figure-label" style="margin-bottom: var(--space-sm);">Interactive Governance Map — Select any party or element</div>
+          <svg viewBox="0 0 600 330" role="img" aria-label="Interactive diagram of parties and elements involved in corporate governance">
+            <!-- Connector lines -->
+            <line x1="300" y1="68" x2="300" y2="132" stroke="var(--outline)" stroke-width="2" />
+            <line x1="150" y1="165" x2="225" y2="165" stroke="var(--outline)" stroke-width="2" />
+            <line x1="375" y1="165" x2="450" y2="165" stroke="var(--outline)" stroke-width="2" />
+            <line x1="300" y1="198" x2="300" y2="255" stroke="var(--outline)" stroke-width="2" />
+            <line x1="150" y1="280" x2="225" y2="280" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="375" y1="280" x2="450" y2="280" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <!-- Stockholders (Top) -->
+            <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Stockholders" onclick="selectGovNode('stockholders')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGovNode('stockholders');}">
+              <rect x="200" y="20" width="200" height="48" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="300" y="49" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="var(--primary)">Stockholders</text>
+            </g>
+
+            <!-- Board of Directors (Center) -->
+            <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Board of Directors" onclick="selectGovNode('board')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGovNode('board');}">
+              <rect x="225" y="132" width="150" height="66" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="300" y="161" text-anchor="middle" font-family="Libre Caslon Text, serif" font-size="14" fill="var(--on-primary)">Board of</text>
+              <text x="300" y="180" text-anchor="middle" font-family="Libre Caslon Text, serif" font-size="14" fill="var(--on-primary)">Directors</text>
+            </g>
+
+            <!-- Regulators (Left) -->
+            <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Regulators and Stakeholder Institutions" onclick="selectGovNode('regulators')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGovNode('regulators');}">
+              <rect x="15" y="135" width="135" height="60" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="82" y="161" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Regulators &amp;</text>
+              <text x="82" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Stakeholders</text>
+            </g>
+
+            <!-- Company Policy (Right) -->
+            <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Company Policy and Activity" onclick="selectGovNode('policy')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGovNode('policy');}">
+              <rect x="450" y="135" width="135" height="60" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="517" y="161" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">Company Policy</text>
+              <text x="517" y="178" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--on-surface)">&amp; Activity</text>
+            </g>
+
+            <!-- Upper Management & Officers (Bottom Center) -->
+            <g class="svg-interactive-node" tabindex="0" role="button" aria-label="Upper Management and C-Suite Officers" onclick="selectGovNode('management')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectGovNode('management');}">
+              <rect x="195" y="255" width="210" height="54" rx="2" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+              <text x="300" y="278" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="var(--primary)">Upper Management</text>
+              <text x="300" y="295" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">CEO · Company Secretary · CFO</text>
+            </g>
+
+            <!-- Auxiliary labels -->
+            <text x="82" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">External Oversight</text>
+            <text x="517" y="284" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-surface-variant)">Daily Operations</text>
+          </svg>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="kicker" id="gov-node-kicker">Selected Party · Board of Directors</span>
+          <h3 id="gov-node-title" style="margin-top: var(--space-xs);">Board of Directors</h3>
+          <p id="gov-node-desc">Central governing body responsible for setting strategic direction, monitoring management, and ensuring accountability, fairness, and transparency in all stakeholder relationships.</p>
+          <div style="border-top: var(--hairline); padding-top: var(--space-md); margin-top: var(--space-md);">
+            <div class="figure-label">All 7 Source-Listed Parties &amp; Elements</div>
+            <ul class="clean-list" style="margin-top: var(--space-xs);">
+              <li>Board of Directors</li>
+              <li>Upper management</li>
+              <li>Stockholders</li>
+              <li>The regulators and other Stakeholder institutions</li>
+              <li>Company policy</li>
+              <li>Company activity</li>
+              <li>The CEO, Company Secretary and CFO</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="leaf-panel">
+          <span class="stamp-tag">Ethical Aspect 01</span>
+          <h3 style="margin-top: var(--space-sm);">Integrity &amp; Transparency</h3>
+          <p>Operate with integrity by providing <strong>accurate and transparent financial reports and disclosures</strong>, being honest in business dealings, keeping stakeholders fully informed, and maintaining a truthful account of financial performance.</p>
+        </article>
+        <article class="leaf-panel">
+          <span class="stamp-tag">Ethical Aspect 02</span>
+          <h3 style="margin-top: var(--space-sm);">Accountability</h3>
+          <p>Directors and managers must be held accountable for their actions and decisions—<strong>taking responsibility</strong> for business strategy outcomes and financial reports while aligning decisions with company and stakeholder interests.</p>
+        </article>
+        <article class="leaf-panel">
+          <span class="stamp-tag">Ethical Aspect 03</span>
+          <h3 style="margin-top: var(--space-sm);">Fairness &amp; Equality</h3>
+          <p>Requires <strong>fair treatment of all stakeholders</strong> (employees, shareholders, customers). Leaders must avoid discrimination, exploitation, or unequal treatment, ensuring equitable decision-making processes.</p>
+        </article>
+      </div>
+
+      <div class="cream-band" style="margin-top: var(--space-lg);">
+        <span class="stamp-tag is-green">Advantage of Good Corporate Governance</span>
+        <h3 style="margin-top: var(--space-sm);">Protection of Stakeholder Rights</h3>
+        <p>Ethical governance safeguards the rights of key groups: <strong>employees</strong> are treated fairly, <strong>customers</strong> receive high-quality products and services, and <strong>shareholders</strong> are given honest and comprehensive information.</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: FIVE CRITERIA & QUESTION OF ETHICS -->
+    <section id="slide-05" class="study-slide" aria-labelledby="h-slide-05">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 05 · Achieving Good Governance</span>
+          <h2 id="h-slide-05">Five Criteria for Good Governance &amp; Why Ethics Matters</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-05" onclick="toggleSlideReview('slide-05')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <p>Good corporate governance is not solely about having correct policies and procedures; it is also about maintaining a culture where positive stakeholder relationships contribute to the organization's long-term goals.</p>
+
+      <div class="card-grid" style="margin-top: var(--space-lg);">
+        <article class="criteria-card">
+          <div class="criteria-head">
+            <span class="criteria-index">01</span>
+            <h3 style="margin: 0;">Goal Setting</h3>
+          </div>
+          <p>Clear, attainable objectives that everyone in the organization is aware of and committed to achieving increase the likelihood that objectives are met or exceeded.</p>
+        </article>
+
+        <article class="criteria-card">
+          <div class="criteria-head">
+            <span class="criteria-index">02</span>
+            <h3 style="margin: 0;">Sound Budgeting</h3>
+          </div>
+          <p>Goals cannot be achieved without financial resources. Budgets can be set as much as <strong>five years in advance</strong>, supported by regular review and adjustment.</p>
+        </article>
+
+        <article class="criteria-card">
+          <div class="criteria-head">
+            <span class="criteria-index">03</span>
+            <h3 style="margin: 0;">Effective Risk Management</h3>
+          </div>
+          <p>Ongoing procedure to minimize internal and external risks and identify opportunities, backed by sound policies, clear delineation of responsibilities, and <strong>compliance training</strong> for all members.</p>
+        </article>
+
+        <article class="criteria-card">
+          <div class="criteria-head">
+            <span class="criteria-index">04</span>
+            <h3 style="margin: 0;">Human Resources</h3>
+          </div>
+          <p>Hiring and retaining skilled, experienced employees with the right attitude. Ongoing HRM must focus on <strong>performance management, professional development, and succession planning</strong> to retain vital expertise.</p>
+        </article>
+
+        <article class="criteria-card">
+          <div class="criteria-head">
+            <span class="criteria-index">05</span>
+            <h3 style="margin: 0;">Consultation with Key Stakeholders</h3>
+          </div>
+          <p>Fostering relationships of trust and mutual respect with key stakeholders—including <strong>government agencies, suppliers, employees, and customers</strong>—is vital to meeting organizational objectives.</p>
+        </article>
+      </div>
+
+      <div class="leaf-panel" style="margin-top: var(--space-lg);">
+        <span class="kicker">Core Ethical Inquiry</span>
+        <h3 style="margin-top: var(--space-xs);">Why Is Good Corporate Governance a Question of Ethics?</h3>
+        <div class="two-col-equal" style="margin-top: var(--space-sm);">
+          <div>
+            <p><strong>1. Relational Obligations:</strong> It focuses on what our relationships <em>are and ought to be</em> with employees, customers, stockholders, creditors, suppliers, distributors, neighbors, and the wider community or society in which we operate.</p>
+          </div>
+          <div>
+            <p><strong>2. Moral Character &amp; Culture:</strong> Questions of moral responsibilities, obligations, and virtues in business decision-making—such as the choices and character of individuals and the policies and cultures of the organization—are fundamentally ethical questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: CSR DEFINITION, DRIVERS & ACTIVITIES -->
+    <section id="slide-06" class="study-slide" aria-labelledby="h-slide-06">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 06 · Corporate Social Responsibility</span>
+          <h2 id="h-slide-06">Corporate Citizenship, Historical Drivers &amp; CSR Activities</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-06" onclick="toggleSlideReview('slide-06')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div class="quote-block">
+          <blockquote>"Social responsibility is to pursue those policies and decisions or to follow those lines of actions which are desirable in terms of its objectives and values of our society."</blockquote>
+          <div class="quote-cite">H.R. Bowen — Foundational CSR Definition</div>
+          <div style="margin-top: var(--space-md); border-top: var(--hairline); padding-top: var(--space-md);">
+            <p>CSR means distinguishing right from wrong, doing the right thing, and acting as a <strong>good corporate citizen</strong>. It encompasses the obligations and duties of business toward society—moving beyond profit maximization alone.</p>
+          </div>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="kicker">Six Drivers of CSR Development</span>
+          <h3 style="margin-top: var(--space-xs);">Why the CSR Concept Emerged</h3>
+          <ol class="ruled-list">
+            <li><span class="ruled-num">01</span><span><strong>Consumerism</strong> — organized consumer demand for ethical quality</span></li>
+            <li><span class="ruled-num">02</span><span><strong>Government interference</strong> — regulatory expectations &amp; oversight</span></li>
+            <li><span class="ruled-num">03</span><span><strong>Trade unions</strong> — advocacy for worker rights and welfare</span></li>
+            <li><span class="ruled-num">04</span><span><strong>Public opinion</strong> — societal scrutiny of corporate conduct</span></li>
+            <li><span class="ruled-num">05</span><span><strong>Awareness</strong> — growing recognition of social &amp; environmental impact</span></li>
+            <li><span class="ruled-num">06</span><span><strong>Professionalism</strong> — ethical standards in modern management</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="two-col-equal" style="margin-top: var(--space-lg);">
+        <article class="leaf-panel">
+          <span class="stamp-tag">Key Drivers of CSR</span>
+          <h3 style="margin-top: var(--space-sm);">Enlightened Self-Interest &amp; Social Investment</h3>
+          <ul class="clean-list">
+            <li><strong>Enlightened self-interest:</strong> A business ultimately helps itself by helping solve social problems (building goodwill, trust, and long-term stability).</li>
+            <li><strong>Social investment:</strong> Deliberately investing corporate resources into community and employee welfare to generate shared social value.</li>
+          </ul>
+        </article>
+        <article class="leaf-panel">
+          <span class="stamp-tag is-green">Practical CSR Activities</span>
+          <h3 style="margin-top: var(--space-sm);">Treating Society &amp; Employees Well</h3>
+          <p>CSR activities center on promoting human welfare and goodwill in society and caring for employees. Concrete examples include:</p>
+          <ul class="clean-list">
+            <li>Contributing <strong>scholarships for students</strong> sponsored by the company.</li>
+            <li>Operating as a <strong>family-friendly company</strong>—for instance, providing <strong>childcare facilities for employees' children</strong>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: CARROLL'S 1991 PYRAMID OF CSR -->
+    <section id="slide-07" class="study-slide" aria-labelledby="h-slide-07">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 07 · Evaluating Corporate Responsibility</span>
+          <h2 id="h-slide-07">The Pyramid of CSR — Archie Carroll (1991)</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-07" onclick="toggleSlideReview('slide-07')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <p>Select any tier of Archie Carroll's (1991) four-part CSR Pyramid to inspect how economic, legal, ethical, and philanthropic responsibilities build upon one another.</p>
+
+      <div class="asymmetric-grid-reverse" style="margin-top: var(--space-md);">
+        <div class="svg-stage">
+          <div class="figure-label" style="margin-bottom: var(--space-sm);">Interactive 4-Tier Pyramid (Click a level)</div>
+          <svg viewBox="0 0 460 360" role="img" aria-label="Archie Carroll 1991 Pyramid of Corporate Social Responsibility">
+            <!-- Tier 4: Philanthropic (Apex) -->
+            <g id="pyramid-tier-philanthropic" class="svg-interactive-node" tabindex="0" role="button" aria-label="Philanthropic Responsibilities" onclick="selectCarrollTier('philanthropic')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCarrollTier('philanthropic');}">
+              <polygon points="230,24 166,102 294,102" fill="var(--data-3)" stroke="var(--on-primary)" stroke-width="2" />
+              <text x="230" y="76" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-primary)">Philanthropic</text>
+              <text x="230" y="91" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="var(--on-navy-muted)">Desired</text>
+            </g>
+
+            <!-- Tier 3: Ethical -->
+            <g id="pyramid-tier-ethical" class="svg-interactive-node" tabindex="0" role="button" aria-label="Ethical Responsibilities" onclick="selectCarrollTier('ethical')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCarrollTier('ethical');}">
+              <polygon points="162,107 298,107 352,182 108,182" fill="var(--data-2)" stroke="var(--on-primary)" stroke-width="2" />
+              <text x="230" y="143" text-anchor="middle" font-family="Libre Caslon Text, serif" font-size="15" fill="var(--on-primary)">Ethical Responsibilities</text>
+              <text x="230" y="164" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary)">Expected by Society · Do what is right &amp; fair</text>
+            </g>
+
+            <!-- Tier 2: Legal -->
+            <g id="pyramid-tier-legal" class="svg-interactive-node" tabindex="0" role="button" aria-label="Legal Responsibilities" onclick="selectCarrollTier('legal')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCarrollTier('legal');}">
+              <polygon points="104,187 356,187 408,262 52,262" fill="var(--data-4)" stroke="var(--on-primary)" stroke-width="2" />
+              <text x="230" y="222" text-anchor="middle" font-family="Libre Caslon Text, serif" font-size="15" fill="var(--on-primary)">Legal Responsibilities</text>
+              <text x="230" y="243" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-primary)">Required by Society · Obey the law</text>
+            </g>
+
+            <!-- Tier 1: Economic (Base) -->
+            <g id="pyramid-tier-economic" class="svg-interactive-node" tabindex="0" role="button" aria-label="Economic Responsibilities" onclick="selectCarrollTier('economic')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectCarrollTier('economic');}">
+              <polygon points="48,267 412,267 446,338 14,338" fill="var(--data-1)" stroke="var(--outline)" stroke-width="2" />
+              <text x="230" y="299" text-anchor="middle" font-family="Libre Caslon Text, serif" font-size="16" fill="var(--on-primary)">Economic Responsibilities</text>
+              <text x="230" y="320" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--on-navy-brass)">Foundation · Be profitable &amp; provide goods/services</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="leaf-panel">
+          <div class="switcher-row" role="group" aria-label="Select Carroll Pyramid level">
+            <button type="button" class="btn btn-secondary btn-toggle is-selected" id="carroll-btn-economic" onclick="selectCarrollTier('economic')">1. Economic</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="carroll-btn-legal" onclick="selectCarrollTier('legal')">2. Legal</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="carroll-btn-ethical" onclick="selectCarrollTier('ethical')">3. Ethical</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="carroll-btn-philanthropic" onclick="selectCarrollTier('philanthropic')">4. Philanthropic</button>
+          </div>
+          <span class="stamp-tag" id="carroll-tier-badge">Tier 1 · Base Foundation</span>
+          <h3 id="carroll-tier-title" style="margin-top: var(--space-sm);">Economic Responsibilities — "Be Profitable"</h3>
+          <p id="carroll-tier-desc">The foundational layer upon which all other CSR responsibilities rest. Business is the basic economic unit of society: it must produce goods and services consumers want and earn an acceptable profit to sustain operations, pay workers, and reward investors.</p>
+          <div style="border-top: var(--hairline); padding-top: var(--space-sm); margin-top: var(--space-md);">
+            <div class="figure-label">Societal Expectation &amp; Study Takeaway</div>
+            <p id="carroll-tier-takeaway" style="margin-top: var(--space-xs);"><strong>Required by society.</strong> Without economic viability, a firm cannot sustain jobs, pay taxes, or fund ethical and philanthropic initiatives.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: CLASSICAL / ECONOMIC MODEL & UTILITARIAN APPROACH -->
+    <section id="slide-08" class="study-slide" aria-labelledby="h-slide-08">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 08 · CSR Model 1 — Shareholder Primacy</span>
+          <h2 id="h-slide-08">Classical / Economic Model &amp; The Utilitarian Approach</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-08" onclick="toggleSlideReview('slide-08')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="two-col-equal">
+        <article class="leaf-panel">
+          <span class="stamp-tag">Classical / Economic Model</span>
+          <h3 style="margin-top: var(--space-sm);">Maximize Profits Within the Law</h3>
+          <ul class="clean-list">
+            <li><strong>Core mandate:</strong> The role of business management is to maximize profits within the law, flowing from business's role in free-market economics.</li>
+            <li><strong>Fiduciary loyalty:</strong> Managers' primary obligation is to act solely in the interest of shareholders while obeying the law and making as much money as possible.</li>
+            <li><strong>Profit as signal:</strong> Profit directly measures how efficiently and successfully a firm produces the goods and services society demands.</li>
+            <li><strong>Boundary:</strong> This model <em>denies</em> that business has any social responsibilities beyond its economic and legal ends.</li>
+          </ul>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="stamp-tag">Key Distinction</span>
+          <h3 style="margin-top: var(--space-sm);">Shareholder vs. Stakeholders</h3>
+          <ul class="clean-list">
+            <li><strong>Shareholder:</strong> A person who holds shares in the company, is interested in <strong>dividends and capital growth</strong> on their share, and is considered the largest stakeholder in the company.</li>
+            <li><strong>Stakeholders:</strong> Groups both <strong>internal and external</strong> to the firm, extending to include <strong>society as a whole</strong>.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="cream-band" style="margin-top: var(--space-lg);">
+        <span class="kicker">Utilitarian Approach (Neoclassical Economics)</span>
+        <h3 style="margin-top: var(--space-xs);">How Profit-Seeking Claims to Produce Optimal Social Good</h3>
+        <div class="chain-grid" style="margin-top: var(--space-md);">
+          <div class="chain-step">
+            <div class="chain-step-num">Step 01</div>
+            <strong>Pursue Maximum Profits</strong>
+            <p style="margin-top: var(--space-xs);">Managers focus on maximizing shareholder returns as their primary social duty.</p>
+          </div>
+          <div class="chain-step">
+            <div class="chain-step-num">Step 02</div>
+            <strong>Efficient Resource Allocation</strong>
+            <p style="margin-top: var(--space-xs);">Pursuing profits directs scarce resources toward their most productive, efficient uses.</p>
+          </div>
+          <div class="chain-step">
+            <div class="chain-step-num">Step 03</div>
+            <strong>Consumer Value Signal</strong>
+            <p style="margin-top: var(--space-xs);">Consumers who value a resource most pay the most for it; profit measures optimal allocation.</p>
+          </div>
+          <div class="chain-step">
+            <div class="chain-step-num">Step 04</div>
+            <strong>Optimal Social Good</strong>
+            <p style="margin-top: var(--space-xs);">Continuous satisfaction of consumer demand yields maximum aggregate utility.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: MORAL MINIMUM & BOWIE'S KANTIAN FRAMEWORK -->
+    <section id="slide-09" class="study-slide" aria-labelledby="h-slide-09">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 09 · CSR Model 2 — Modified Classical Model</span>
+          <h2 id="h-slide-09">The Moral Minimum &amp; Norman Bowie's Kantian Framework</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-09" onclick="toggleSlideReview('slide-09')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="asymmetric-grid">
+        <article class="leaf-panel">
+          <span class="stamp-tag">Moral Minimum Concept</span>
+          <h3 style="margin-top: var(--space-sm);">Why Law Compliance Is Not Enough</h3>
+          <p>The pursuit of profit must be constrained by an obligation to obey a <strong>moral minimum</strong>. This model recognizes that merely obeying the law is insufficient for being an ethically responsible business.</p>
+          <p>Business is viewed as a <strong>citizen of society</strong> and must conform to the normal ethical duties expected of all members. Philosopher <strong>Norman Bowie</strong> defines this moral minimum as an equally important ethical duty to <strong>respect human rights</strong>—applying to individuals and corporate institutions alike.</p>
+          <div style="border-top: var(--hairline); padding-top: var(--space-sm); margin-top: var(--space-md);">
+            <p><strong>Modified Classical Reasoning:</strong> Firms must distinguish clearly between <em>causing harm</em> (which is ethically prohibited) and <em>doing good</em> (which is more akin to charity).</p>
+          </div>
+        </article>
+
+        <article class="leaf-panel">
+          <span class="kicker">Norman Bowie's Kantian Imperatives</span>
+          <h3 style="margin-top: var(--space-xs);">Inspect the Three Ethical Duties</h3>
+          <div class="switcher-row" role="group" aria-label="Bowie Kantian duties">
+            <button type="button" class="btn btn-secondary btn-toggle is-selected" id="kant-btn-noharm" onclick="setKantDuty('noharm')">1. Cause No Harm</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="kant-btn-prevent" onclick="setKantDuty('prevent')">2. Prevent Harm</button>
+            <button type="button" class="btn btn-secondary btn-toggle" id="kant-btn-dogood" onclick="setKantDuty('dogood')">3. Do Good</button>
+          </div>
+          <div id="kant-detail-box" style="background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded); border-left: 3px solid var(--primary);">
+            <span class="stamp-tag is-error" id="kant-badge">Overriding Strict Duty</span>
+            <h3 id="kant-title" style="margin-top: var(--space-xs);">Cause No Harm</h3>
+            <p id="kant-desc">People and corporations have a <strong>strong ethical duty to cause no harm</strong>. In Bowie's view, this obligation overrides other considerations and <strong>legitimately constrains the pursuit of profit</strong>.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="two-col-equal" style="margin-top: var(--space-lg);">
+        <article class="leaf-panel">
+          <span class="stamp-tag is-green">Unlegislated Rights · Employees</span>
+          <h3 style="margin-top: var(--space-sm);">Rights Businesses Must Respect (Even Without Law)</h3>
+          <ul class="clean-list">
+            <li><strong>Right to safe and healthy workplaces</strong></li>
+            <li><strong>Right to privacy</strong></li>
+            <li><strong>Right to due process</strong></li>
+          </ul>
+        </article>
+        <article class="leaf-panel">
+          <span class="stamp-tag is-green">Unlegislated Rights · Consumers</span>
+          <h3 style="margin-top: var(--space-sm);">Ethical Duties to Customers (Even Without Law)</h3>
+          <ul class="clean-list">
+            <li><strong>Safe products</strong> (preventing defective or hazardous goods)</li>
+            <li><strong>Truthful advertising</strong> (honest product claims and disclosures)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: STAKEHOLDER THEORY & SPECIFIC RESPONSIBILITIES -->
+    <section id="slide-10" class="study-slide" aria-labelledby="h-slide-10">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 10 · CSR Model 3 — Multi-Constituency Stewardship</span>
+          <h2 id="h-slide-10">Stakeholder Theory &amp; Obligations to Each Group</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-10" onclick="toggleSlideReview('slide-10')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="two-col-equal">
+        <div class="leaf-panel">
+          <span class="stamp-tag">Stakeholder Theory</span>
+          <h3 style="margin-top: var(--space-sm);">Considering All Affected Groups</h3>
+          <p>Stakeholder theory holds that a corporation must consider the interests of <strong>all stakeholders</strong>—including stockholders, employees, customers, suppliers, creditors, and the local community—not shareholders alone.</p>
+        </div>
+        <div class="leaf-panel">
+          <span class="stamp-tag is-error">Key Criticism</span>
+          <h3 style="margin-top: var(--space-sm);">Conflicting Stakeholder Interests</h3>
+          <p>The theory is criticized because it is <strong>difficult to harmonize the conflicting interests</strong> of different stakeholders (for example, higher wages for employees vs. lower prices for consumers vs. higher dividends for shareholders).</p>
+        </div>
+      </div>
+
+      <div class="leaf-panel" style="margin-top: var(--space-lg);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          <div>
+            <span class="kicker">Interactive Stakeholder Responsibilities Explorer</span>
+            <h3 style="margin-top: var(--space-xs); margin-bottom: 0;">Corporate Responsibilities by Stakeholder Group</h3>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-toggle-all-stakeholders" onclick="toggleAllStakeholders()">Show All 5 Groups Together</button>
+        </div>
+
+        <div class="switcher-row" id="stakeholder-tabs" role="group" aria-label="Filter responsibilities by stakeholder group">
+          <button type="button" class="btn btn-secondary btn-toggle is-selected" id="st-btn-employees" onclick="selectStakeholder('employees')">Employees</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="st-btn-government" onclick="selectStakeholder('government')">Government</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="st-btn-suppliers" onclick="selectStakeholder('suppliers')">Suppliers</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="st-btn-consumers" onclick="selectStakeholder('consumers')">Consumers</button>
+          <button type="button" class="btn btn-secondary btn-toggle" id="st-btn-community" onclick="selectStakeholder('community')">Community</button>
+        </div>
+
+        <div id="stakeholder-single-view" style="border-top: var(--hairline); padding-top: var(--space-md);">
+          <h3 id="st-title">Responsibilities Towards Employees</h3>
+          <ul class="clean-list" id="st-list">
+            <li>Proper selection, training, and promotion.</li>
+            <li>Providing fair wages.</li>
+            <li>Ensuring health, safety, and comfortable working conditions.</li>
+            <li>Education of employees.</li>
+            <li>Participative management.</li>
+            <li>Providing an efficient complaint handling system.</li>
+          </ul>
+        </div>
+
+        <div id="stakeholder-all-view" class="card-grid" style="display: none; border-top: var(--hairline); padding-top: var(--space-md);">
+          <div>
+            <h3>Towards Employees</h3>
+            <ul class="clean-list">
+              <li>Proper selection, training, and promotion.</li>
+              <li>Providing fair wages.</li>
+              <li>Ensuring health, safety, and comfortable working conditions.</li>
+              <li>Education of employees.</li>
+              <li>Participative management.</li>
+              <li>Providing an efficient complaint handling system.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Towards Government</h3>
+            <ul class="clean-list">
+              <li>Fulfill all legal requirements.</li>
+              <li>Payment of taxes on time.</li>
+              <li>Executing government contracts in a fair manner.</li>
+              <li>Providing inputs to government on policy changes that drive growth and development.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Towards Suppliers</h3>
+            <ul class="clean-list">
+              <li>Develop and maintain healthy relations with suppliers.</li>
+              <li>Base dealings on fair terms and conditions.</li>
+              <li>Make payments on time.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Towards Consumers</h3>
+            <ul class="clean-list">
+              <li>Provide goods on time and efficient after-sales services.</li>
+              <li>Manufacture products according to customer needs.</li>
+              <li>Produce and supply quality products at reasonable rates.</li>
+              <li>Avoid misleading consumers via improper advertising.</li>
+              <li>Provide opportunity for complaints and handle genuine complaints.</li>
+              <li>Prevent black marketing.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Towards Community</h3>
+            <ul class="clean-list">
+              <li>Provide a pollution-free environment.</li>
+              <li>Contribute to development of the local community and backward areas.</li>
+              <li>Preserve scarce resources.</li>
+              <li>Contribute to social causes (education, health care, worker housing).</li>
+              <li>Rehabilitate populations displaced by business units.</li>
+              <li>Dispose of industrial waste carefully and recycle where possible.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: SUMMARY TABLE & INTERNAL VS EXTERNAL LEGITIMACY -->
+    <section id="slide-11" class="study-slide" aria-labelledby="h-slide-11">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 11 · Synthesis &amp; Legitimacy</span>
+          <h2 id="h-slide-11">Theories Summary &amp; Internal vs. External Legitimacy</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-11" onclick="toggleSlideReview('slide-11')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>Theory of Social Responsibility</th>
+              <th>Primary Social Responsibility</th>
+              <th>Core Constraint / Ethical Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Maximizing Profits</strong><br><span style="font-size: var(--label-size); color: var(--on-surface-variant);">Classical / Economic Model</span></td>
+              <td>To maximize profits for stockholders.</td>
+              <td>Compliance with the law; denies broader social obligations.</td>
+            </tr>
+            <tr>
+              <td><strong>Moral Minimum</strong><br><span style="font-size: var(--label-size); color: var(--on-surface-variant);">Modified Classical / Bowie's Kantian</span></td>
+              <td>To avoid causing harm and to compensate for harm caused.</td>
+              <td>Respect human rights (employees &amp; consumers) even beyond written law.</td>
+            </tr>
+            <tr>
+              <td><strong>Stakeholder Interest</strong><br><span style="font-size: var(--label-size); color: var(--on-surface-variant);">Stakeholder Theory</span></td>
+              <td>To consider the interests of all stakeholders (stockholders, employees, customers, suppliers, creditors, and local community).</td>
+              <td>Must balance competing claims across internal and external groups.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="asymmetric-grid" style="margin-top: var(--space-lg);">
+        <div class="svg-stage">
+          <div class="figure-label" style="margin-bottom: var(--space-sm);">Corporate Governance vs. CSR Orientation</div>
+          <svg viewBox="0 0 540 220" role="img" aria-label="Diagram contrasting Corporate Governance internal legitimacy with CSR external legitimacy">
+            <!-- Left Box: Corporate Governance -->
+            <rect x="16" y="24" width="230" height="172" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+            <text x="131" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-navy-brass)" letter-spacing="1">INTERNAL LEGITIMACY</text>
+            <text x="131" y="84" text-anchor="middle" font-family="Libre Caslon Text, serif" font-size="18" fill="var(--on-primary)">Corporate Governance</text>
+            <line x1="46" y1="100" x2="216" y2="100" stroke="var(--outline)" stroke-width="1" />
+            <text x="131" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-navy-muted)">Who runs the corporation?</text>
+            <text x="131" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-navy-muted)">For whom is it run?</text>
+            <text x="131" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-navy-muted)">By what means &amp; controls?</text>
+
+            <!-- Center Bridge -->
+            <line x1="246" y1="110" x2="294" y2="110" stroke="var(--outline)" stroke-width="2" />
+            <circle cx="270" cy="110" r="6" fill="var(--outline)" />
+
+            <!-- Right Box: CSR -->
+            <rect x="294" y="24" width="230" height="172" rx="2" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="2" />
+            <text x="409" y="54" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--secondary)" letter-spacing="1">EXTERNAL LEGITIMACY</text>
+            <text x="409" y="84" text-anchor="middle" font-family="Libre Caslon Text, serif" font-size="18" fill="var(--on-surface)">CSR &amp; Citizenship</text>
+            <line x1="324" y1="100" x2="494" y2="100" stroke="var(--outline-variant)" stroke-width="1" />
+            <text x="409" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Accountability &amp; Sustainability</text>
+            <text x="409" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Responsiveness &amp; Impact</text>
+            <text x="409" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">Stakeholder Management</text>
+          </svg>
+        </div>
+
+        <div class="leaf-panel">
+          <span class="kicker">Exam Distinction</span>
+          <h3 style="margin-top: var(--space-xs);">How Governance and CSR Complement Each Other</h3>
+          <p><strong>Corporate Governance (Internal Legitimacy):</strong> Focuses inward on authority, oversight, and accountability—asking <em>who runs the corporation, for whom, and by what means</em>.</p>
+          <p><strong>CSR &amp; Related Concepts (External Legitimacy):</strong> Accountability, sustainability, corporate citizenship, responsiveness, and stakeholder management address the <em>impact corporations have on society</em>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: INTERACTIVE SELF-CHECK KNOWLEDGE QUIZ -->
+    <section id="slide-12" class="study-slide" aria-labelledby="h-slide-12">
+      <div class="section-head">
+        <div class="section-head-title-wrap">
+          <span class="kicker">Slide 12 · Independent Self-Check</span>
+          <h2 id="h-slide-12">Topic 4 Student Knowledge Quiz</h2>
+        </div>
+        <div class="slide-actions">
+          <button type="button" class="review-btn" data-review-btn="slide-12" onclick="toggleSlideReview('slide-12')">Mark Slide Reviewed</button>
+        </div>
+      </div>
+
+      <div class="quiz-toolbar">
+        <div>
+          <div class="figure-label">Your Self-Check Score</div>
+          <div style="font-family: var(--font-headline); font-size: var(--subhead-size);" id="quiz-banner-score">0 of 10 answered · 0 correct</div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+          <button type="button" class="btn btn-secondary" id="btn-filter-missed" onclick="toggleMissedFilter()">Show Missed Only</button>
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuizAndProgress(this)">Reset Quiz &amp; Progress</button>
+        </div>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <footer class="study-footer">
+      <p><strong>Source Basis:</strong> Compiled strictly from DPB40113 Business Ethics — Topic 4 (Corporate Governance and Corporate Social Responsibility), referencing Cadbury (1992), Demb &amp; Neubauer (1992), H.R. Bowen, Archie Carroll (1991), and Norman Bowie's Kantian framework.</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const SLIDE_IDS = [
+      'slide-01', 'slide-02', 'slide-03', 'slide-04',
+      'slide-05', 'slide-06', 'slide-07', 'slide-08',
+      'slide-09', 'slide-10', 'slide-11', 'slide-12'
+    ];
+
+    const GOV_PERSPECTIVES = {
+      broad: {
+        title: `Framework of Rules and Practices`,
+        html: `<p>Corporate governance is the <strong>framework of rules and practices</strong> by which a board of directors ensures <strong>accountability, fairness, and transparency</strong> in a company's relationship with all its stakeholders—including financiers, customers, management, employees, government, and the community.</p><p>It is concerned with practices and procedures designed to ensure a company runs so that it achieves its objectives (such as maximizing owner wealth), subject to ethical behavior, compliance with laws and regulations, and regard for other groups with an interest in what the company does.</p>`
+      },
+      shareholder: {
+        title: `Shareholder Monitoring &amp; Control Perspective`,
+        html: `<p>From a shareholder's perspective, corporate governance is defined as <strong>a process for monitoring and control to ensure that management runs the company in the interests of the shareholders</strong>.</p><p>Even under this perspective, maximizing owners' wealth operates subject to guidelines and constraints—specifically behaving ethically, complying with laws and regulations, and considering other groups affected by corporate activity.</p>`
+      }
+    };
+
+    const SCANDAL_LENSES = {
+      integrity: `<strong>Integrity &amp; Transparency:</strong> Enron concealed true liabilities through fraudulent accounting, while BP misled the US Congress regarding the disaster. Both violated the duty to provide truthful, accurate disclosures.`,
+      accountability: `<strong>Failure of Accountability:</strong> Enron's chairman and directors failed to take responsibility for truthful reporting and Arthur Andersen failed its audit duty; BP was convicted of 11 counts of manslaughter and faced &gt;$40bn in damages.`,
+      risk: `<strong>Breakdown in Risk &amp; Oversight:</strong> Effective risk management requires internal/external risk awareness, clear responsibilities, and compliance training—absent before both Enron's $63bn collapse and the 87-day, 5-million-barrel Deepwater Horizon spill.`
+    };
+
+    const GOV_NODES = {
+      board: {
+        kicker: `Selected Party · Board of Directors`,
+        title: `Board of Directors`,
+        desc: `Central governing body responsible for setting strategic direction, monitoring management, and ensuring accountability, fairness, and transparency in all stakeholder relationships.`
+      },
+      stockholders: {
+        kicker: `Selected Party · Stockholders`,
+        title: `Stockholders (Shareholders)`,
+        desc: `Owners holding shares in the company who rely on corporate governance monitoring and control mechanisms to ensure management acts in their legitimate interests and receives honest disclosures.`
+      },
+      management: {
+        kicker: `Selected Party · Executive &amp; Upper Management`,
+        title: `Upper Management, CEO, Company Secretary &amp; CFO`,
+        desc: `Executive leaders and statutory officers responsible for executing company policy, managing daily company activity, maintaining accurate financial reporting, and upholding compliance.`
+      },
+      regulators: {
+        kicker: `Selected Party · External Oversight`,
+        title: `Regulators &amp; Other Stakeholder Institutions`,
+        desc: `Public authorities, statutory regulators, and stakeholder institutions that enforce laws, standards, and external accountability frameworks.`
+      },
+      policy: {
+        kicker: `Selected Governance Element · Policy &amp; Activity`,
+        title: `Company Policy &amp; Company Activity`,
+        desc: `Formal internal rules, guidelines, and operational practices that translate board oversight into compliant, ethical day-to-day corporate behavior.`
+      }
+    };
+
+    const CARROLL_TIERS = {
+      economic: {
+        badge: `Tier 1 · Base Foundation`,
+        title: `Economic Responsibilities — "Be Profitable"`,
+        desc: `The foundational layer upon which all other CSR responsibilities rest. Business is the basic economic unit of society: it must produce goods and services consumers want and earn an acceptable profit to sustain operations, pay workers, and reward investors.`,
+        takeaway: `<strong>Required by society.</strong> Without economic viability, a firm cannot sustain jobs, pay taxes, or fund ethical and philanthropic initiatives.`
+      },
+      legal: {
+        badge: `Tier 2 · Rules of the Game`,
+        title: `Legal Responsibilities — "Obey the Law"`,
+        desc: `Society expects business to pursue profit within the framework of laws and regulations established by government—fulfilling society's codified rules of fair play, labor standards, environmental law, and consumer protection.`,
+        takeaway: `<strong>Required by society.</strong> Legal compliance represents codified ethics, though the Moral Minimum model notes law alone is not sufficient.`
+      },
+      ethical: {
+        badge: `Tier 3 · Normative Expectations`,
+        title: `Ethical Responsibilities — "Be Ethical"`,
+        desc: `Obligation to do what is right, just, and fair, and to avoid or minimize harm to stakeholders even when specific behaviors are not codified into law.`,
+        takeaway: `<strong>Expected by society.</strong> Reflects evolving moral norms, human rights, and fair treatment across employees, customers, and communities.`
+      },
+      philanthropic: {
+        badge: `Tier 4 · Pyramid Apex`,
+        title: `Philanthropic Responsibilities — "Be a Good Corporate Citizen"`,
+        desc: `Voluntary actions that contribute financial and human resources to the community and improve quality of life—such as student scholarships, local education, healthcare, and community welfare.`,
+        takeaway: `<strong>Desired by society.</strong> Discretionary goodwill that strengthens corporate citizenship and social investment without being legally mandated.`
+      }
+    };
+
+    const KANT_DUTIES = {
+      noharm: {
+        badge: `Overriding Strict Duty`,
+        badgeClass: `stamp-tag is-error`,
+        title: `1. Cause No Harm`,
+        desc: `People and corporations have a <strong>strong ethical duty to cause no harm</strong>. In Norman Bowie's Kantian view, this obligation overrides other ethical considerations and <strong>legitimately constrains the pursuit of profit</strong>.`
+      },
+      prevent: {
+        badge: `Prima Facie Duty`,
+        badgeClass: `stamp-tag`,
+        title: `2. Prevent Harm`,
+        desc: `Corporations have only a <em>prima facie</em> duty to prevent harm. According to Bowie, managers act as agents of stockholder-owners, so their fiduciary duty to stockholders overrides the imperative to prevent harm when no direct harm is caused by the firm.`
+      },
+      dogood: {
+        badge: `Prima Facie Duty`,
+        badgeClass: `stamp-tag is-green`,
+        title: `3. Do Good`,
+        desc: `Doing good (akin to charity or philanthropy) is a <em>prima facie</em> duty rather than an overriding mandate. Managers' agency obligation to stockholders overrides doing good, though firms must still never cause harm.`
+      }
+    };
+
+    const STAKEHOLDER_GROUPS = {
+      employees: {
+        title: `Responsibilities Towards Employees`,
+        items: [
+          `Proper selection, training, and promotion.`,
+          `Providing fair wages.`,
+          `Ensuring health, safety, and comfortable working conditions.`,
+          `Education of employees.`,
+          `Participative management.`,
+          `Providing an efficient complaint handling system.`
+        ]
+      },
+      government: {
+        title: `Responsibilities Towards Government`,
+        items: [
+          `To fulfill all legal requirements.`,
+          `Payment of taxes on time.`,
+          `Executing government contracts in a fair manner.`,
+          `To provide inputs to government about policy changes that can result in growth and development.`
+        ]
+      },
+      suppliers: {
+        title: `Responsibilities Towards Suppliers`,
+        items: [
+          `To develop and maintain healthy relations with suppliers.`,
+          `Dealing with suppliers should be based on fair terms and conditions.`,
+          `Payment should also be made on time.`
+        ]
+      },
+      consumers: {
+        title: `Responsibilities Towards Consumers`,
+        items: [
+          `To provide goods on time and also efficient after-sales services.`,
+          `To manufacture the product according to the needs of customers.`,
+          `Produce and supply quality products at reasonable rates.`,
+          `To avoid misleading consumers by improper advertising of the products.`,
+          `To provide opportunity to consumers for making complaints and to handle genuine complaints.`,
+          `To prevent black marketing.`
+        ]
+      },
+      community: {
+        title: `Responsibilities Towards Community`,
+        items: [
+          `To provide a pollution-free environment.`,
+          `Contribute to development of the local community and development of backward areas.`,
+          `To preserve scarce resources.`,
+          `Making contributions for social causes like education, health care, and housing facilities for workers.`,
+          `Rehabilitating the population displaced by business units.`,
+          `Dispose of industrial waste carefully and recycle it if possible.`
+        ]
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `Governance Definitions`,
+        q: `Which definition of corporate governance was formulated by Cadbury (1992)?`,
+        options: [
+          `The process by which corporations are made responsive to the rights and wishes of stakeholders`,
+          `The way in which organizations are directed and controlled`,
+          `Pursuing policies and actions desirable in terms of society's objectives and values`,
+          `Maximizing shareholder wealth without any legal or ethical constraints`
+        ],
+        correct: 1,
+        rationale: `Cadbury (1992) defined corporate governance as "the way in which organizations are directed and controlled," whereas Demb and Neubauer (1992) emphasized responsiveness to stakeholder rights and wishes.`
+      },
+      {
+        topic: `Corporate Scandals`,
+        q: `Which major accounting firm folded as a direct consequence of negligent auditing during the 2001 Enron scandal?`,
+        options: [
+          `PricewaterhouseCoopers`,
+          `Arthur Andersen`,
+          `Deloitte Touche`,
+          `Ernst & Young`
+        ],
+        correct: 1,
+        rationale: `Enron ($63bn in supposed assets) collapsed due to fraudulent accounting by its chairman and directors alongside the negligence of auditors Arthur Andersen, which subsequently folded.`
+      },
+      {
+        topic: `BP Deepwater Horizon`,
+        q: `In the 2010 BP Deepwater Horizon disaster, which legal and criminal outcomes occurred?`,
+        options: [
+          `BP avoided criminal charges by paying $500 million in voluntary compensation`,
+          `BP was convicted of 11 counts of manslaughter, lied to US Congress, and faced >$40bn in damages`,
+          `Only the rig contractor was fined while BP faced no civil penalties`,
+          `The spill lasted 14 days and involved 100,000 barrels of oil`
+        ],
+        correct: 1,
+        rationale: `The 87-day, 5-million-barrel Gulf spill led to 11 manslaughter convictions, lying to US Congress, fines exceeding $4bn (by 2013), and over $40bn in damages and compensation.`
+      },
+      {
+        topic: `Criteria for Good Governance`,
+        q: `Under the five criteria to achieve good corporate governance, how far in advance can sound budgets be set?`,
+        options: [
+          `Up to 6 months in advance without review`,
+          `Up to 1 year in advance only`,
+          `As much as 5 years in advance, with regular review and adjustment`,
+          `10 years in advance with fixed non-adjustable allocations`
+        ],
+        correct: 2,
+        rationale: `Sound budgeting specifies that budgets can be set as much as five years in advance, although regular review and adjustment remain necessary.`
+      },
+      {
+        topic: `CSR Foundations`,
+        q: `According to H.R. Bowen, what is the core meaning of Corporate Social Responsibility?`,
+        options: [
+          `Focusing exclusively on dividends and capital growth for shareholders`,
+          `Pursuing policies and actions desirable in terms of the objectives and values of society`,
+          `Eliminating all government regulation in free markets`,
+          `Outsourcing ethical compliance to external auditors`
+        ],
+        correct: 1,
+        rationale: `H.R. Bowen defined social responsibility as pursuing policies, decisions, and lines of action desirable in terms of society's objectives and values.`
+      },
+      {
+        topic: `Carroll's Pyramid (1991)`,
+        q: `In Archie Carroll's (1991) Pyramid of CSR, which responsibility forms the foundational base upon which all other layers rest?`,
+        options: [
+          `Philanthropic Responsibilities`,
+          `Ethical Responsibilities`,
+          `Legal Responsibilities`,
+          `Economic Responsibilities`
+        ],
+        correct: 3,
+        rationale: `Economic responsibilities ("Be profitable") form the base of Carroll's 1991 Pyramid, followed upward by Legal, Ethical, and Philanthropic responsibilities.`
+      },
+      {
+        topic: `Utilitarian Approach`,
+        q: `How does the Utilitarian approach justify profit maximization in neoclassical economics?`,
+        options: [
+          `Profit guarantees equal wages for every employee in society`,
+          `Pursuing profit allocates scarce resources to their most efficient uses to satisfy consumer demand`,
+          `Profit eliminates the need for contracts and tax compliance`,
+          `Profits are immediately donated to community charities`
+        ],
+        correct: 1,
+        rationale: `In the Utilitarian approach, pursuing profit directs resources to consumers who value them most, serving as a measure of optimal allocation and optimal social good.`
+      },
+      {
+        topic: `Bowie's Kantian Framework`,
+        q: `According to philosopher Norman Bowie's Kantian framework, which ethical imperative overrides other considerations and legitimately constrains profit?`,
+        options: [
+          `The duty to maximize philanthropic donations`,
+          `The duty to cause no harm`,
+          `The duty to prevent all global harm`,
+          `The duty to follow market trends`
+        ],
+        correct: 1,
+        rationale: `Bowie distinguishes causing no harm (strong overriding duty) from preventing harm and doing good (prima facie duties); the duty to cause no harm constrains profit pursuit.`
+      },
+      {
+        topic: `Stakeholder Responsibilities`,
+        q: `Which set of duties belongs specifically to a corporation's responsibility towards Consumers?`,
+        options: [
+          `Participative management, fair wages, and succession planning`,
+          `Timely tax payment and fair execution of government contracts`,
+          `Reasonable rates, truthful advertising, after-sales service, and preventing black marketing`,
+          `Rehabilitating displaced populations and developing backward areas`
+        ],
+        correct: 2,
+        rationale: `Consumer responsibilities include timely goods, after-sales service, quality at reasonable rates, avoiding misleading advertising, handling genuine complaints, and preventing black marketing.`
+      },
+      {
+        topic: `Internal vs. External Legitimacy`,
+        q: `How do Corporate Governance and CSR differ in terms of corporate legitimacy?`,
+        options: [
+          `Corporate governance relates to internal legitimacy; CSR pertains to external legitimacy`,
+          `Corporate governance relates to external legitimacy; CSR pertains to internal legitimacy`,
+          `Both deal exclusively with external community philanthropy`,
+          `Neither concept addresses accountability or stakeholder relationships`
+        ],
+        correct: 0,
+        rationale: `Corporate governance relates to internal legitimacy (who runs the firm, for whom, and by what means), whereas CSR addresses external legitimacy and the firm's impact on society.`
+      }
+    ];
+
+    let appState = {
+      reviewedSlides: [],
+      quizAnswers: {},
+      activeSlide: 'slide-01',
+      activeCarroll: 'economic',
+      activeStakeholder: 'employees',
+      showAllStakeholders: false,
+      filterMissed: false
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host errors gracefully
+        }
+      }
+    }
+
+    function updateProgressUI() {
+      const reviewedCount = appState.reviewedSlides.length;
+      const statReviewed = document.getElementById('stat-reviewed');
+      const statReviewedNote = document.getElementById('stat-reviewed-note');
+      if (statReviewed) statReviewed.textContent = `${reviewedCount} / 12`;
+      if (statReviewedNote) {
+        if (reviewedCount === 12) {
+          statReviewedNote.textContent = `All 12 slides reviewed`;
+          statReviewedNote.classList.add('is-positive');
+        } else {
+          statReviewedNote.textContent = `${12 - reviewedCount} slides remaining to review`;
+          statReviewedNote.classList.remove('is-positive');
+        }
+      }
+
+      SLIDE_IDS.forEach((id) => {
+        const isRev = appState.reviewedSlides.indexOf(id) !== -1;
+        const navBtn = document.querySelector(`.deck-index-btn[data-slide-target="${id}"]`);
+        if (navBtn) navBtn.classList.toggle('is-reviewed', isRev);
+        const revBtn = document.querySelector(`.review-btn[data-review-btn="${id}"]`);
+        if (revBtn) {
+          revBtn.classList.toggle('is-reviewed', isRev);
+          revBtn.textContent = isRev ? `Reviewed` : `Mark Slide Reviewed`;
+        }
+      });
+
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach((idxStr) => {
+        const idx = Number(idxStr);
+        if (QUIZ_QUESTIONS[idx] && appState.quizAnswers[idxStr] === QUIZ_QUESTIONS[idx].correct) {
+          correctCount += 1;
+        }
+      });
+
+      const statQuiz = document.getElementById('stat-quiz-score');
+      const statQuizNote = document.getElementById('stat-quiz-note');
+      const bannerScore = document.getElementById('quiz-banner-score');
+      if (statQuiz) statQuiz.textContent = `${correctCount} / 10`;
+      if (statQuizNote) {
+        statQuizNote.textContent = answeredKeys.length === 0
+          ? `Complete Slide 12 to test recall`
+          : `${answeredKeys.length} of 10 answered`;
+        statQuizNote.classList.toggle('is-positive', correctCount >= 8 && answeredKeys.length === 10);
+      }
+      if (bannerScore) {
+        bannerScore.textContent = `${answeredKeys.length} of 10 answered · ${correctCount} correct`;
+      }
+    }
+
+    function setActiveDeckNav(slideId) {
+      appState.activeSlide = slideId;
+      document.querySelectorAll('.deck-index-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-slide-target') === slideId);
+      });
+      const currentIdx = SLIDE_IDS.indexOf(slideId);
+      const prevBtn = document.getElementById('btn-prev-slide');
+      const nextBtn = document.getElementById('btn-next-slide');
+      if (prevBtn) prevBtn.disabled = currentIdx <= 0;
+      if (nextBtn) nextBtn.disabled = currentIdx >= SLIDE_IDS.length - 1;
+    }
+
+    function jumpToSlide(slideId) {
+      const target = document.getElementById(slideId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveDeckNav(slideId);
+      }
+    }
+
+    function stepSlide(delta) {
+      const idx = SLIDE_IDS.indexOf(appState.activeSlide);
+      const nextIdx = Math.max(0, Math.min(SLIDE_IDS.length - 1, idx + delta));
+      jumpToSlide(SLIDE_IDS[nextIdx]);
+    }
+
+    function toggleSlideReview(slideId) {
+      const idx = appState.reviewedSlides.indexOf(slideId);
+      if (idx === -1) {
+        appState.reviewedSlides.push(slideId);
+      } else {
+        appState.reviewedSlides.splice(idx, 1);
+      }
+      updateProgressUI();
+      persistState();
+    }
+
+    function setGovPerspective(key) {
+      const item = GOV_PERSPECTIVES[key];
+      const panel = document.getElementById('gov-perspective-panel');
+      const btnBroad = document.getElementById('gov-btn-broad');
+      const btnShare = document.getElementById('gov-btn-shareholder');
+      if (!item || !panel) return;
+      panel.innerHTML = `<h3>${item.title}</h3>${item.html}`;
+      if (btnBroad) btnBroad.classList.toggle('is-selected', key === 'broad');
+      if (btnShare) btnShare.classList.toggle('is-selected', key === 'shareholder');
+    }
+
+    function setScandalLens(key) {
+      const txt = SCANDAL_LENSES[key];
+      const el = document.getElementById('scandal-lens-text');
+      if (!txt || !el) return;
+      el.innerHTML = txt;
+      ['integrity', 'accountability', 'risk'].forEach((k) => {
+        const b = document.getElementById(`scandal-btn-${k}`);
+        if (b) b.classList.toggle('is-selected', k === key);
+      });
+    }
+
+    function selectGovNode(key) {
+      const data = GOV_NODES[key];
+      if (!data) return;
+      const kicker = document.getElementById('gov-node-kicker');
+      const title = document.getElementById('gov-node-title');
+      const desc = document.getElementById('gov-node-desc');
+      if (kicker) kicker.textContent = data.kicker;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+    }
+
+    function selectCarrollTier(key) {
+      const tier = CARROLL_TIERS[key];
+      if (!tier) return;
+      appState.activeCarroll = key;
+      const badge = document.getElementById('carroll-tier-badge');
+      const title = document.getElementById('carroll-tier-title');
+      const desc = document.getElementById('carroll-tier-desc');
+      const takeaway = document.getElementById('carroll-tier-takeaway');
+      if (badge) badge.textContent = tier.badge;
+      if (title) title.textContent = tier.title;
+      if (desc) desc.textContent = tier.desc;
+      if (takeaway) takeaway.innerHTML = tier.takeaway;
+
+      ['economic', 'legal', 'ethical', 'philanthropic'].forEach((k) => {
+        const btn = document.getElementById(`carroll-btn-${k}`);
+        if (btn) btn.classList.toggle('is-selected', k === key);
+        const svgGroup = document.getElementById(`pyramid-tier-${k}`);
+        if (svgGroup) svgGroup.style.opacity = (k === key) ? '1' : '0.78';
+      });
+      persistState();
+    }
+
+    function setKantDuty(key) {
+      const duty = KANT_DUTIES[key];
+      if (!duty) return;
+      const badge = document.getElementById('kant-badge');
+      const title = document.getElementById('kant-title');
+      const desc = document.getElementById('kant-desc');
+      if (badge) {
+        badge.className = duty.badgeClass;
+        badge.textContent = duty.badge;
+      }
+      if (title) title.textContent = duty.title;
+      if (desc) desc.innerHTML = duty.desc;
+      ['noharm', 'prevent', 'dogood'].forEach((k) => {
+        const btn = document.getElementById(`kant-btn-${k}`);
+        if (btn) btn.classList.toggle('is-selected', k === key);
+      });
+    }
+
+    function selectStakeholder(key) {
+      const group = STAKEHOLDER_GROUPS[key];
+      if (!group) return;
+      appState.activeStakeholder = key;
+      const title = document.getElementById('st-title');
+      const list = document.getElementById('st-list');
+      if (title) title.textContent = group.title;
+      if (list) {
+        list.innerHTML = group.items.map((item) => `<li>${item}</li>`).join('');
+      }
+      Object.keys(STAKEHOLDER_GROUPS).forEach((k) => {
+        const btn = document.getElementById(`st-btn-${k}`);
+        if (btn) btn.classList.toggle('is-selected', k === key);
+      });
+      persistState();
+    }
+
+    function toggleAllStakeholders() {
+      appState.showAllStakeholders = !appState.showAllStakeholders;
+      applyStakeholderViewMode();
+      persistState();
+    }
+
+    function applyStakeholderViewMode() {
+      const single = document.getElementById('stakeholder-single-view');
+      const all = document.getElementById('stakeholder-all-view');
+      const tabs = document.getElementById('stakeholder-tabs');
+      const btn = document.getElementById('btn-toggle-all-stakeholders');
+      const showAll = appState.showAllStakeholders;
+      if (single) single.style.display = showAll ? 'none' : 'block';
+      if (tabs) tabs.style.display = showAll ? 'none' : 'flex';
+      if (all) all.style.display = showAll ? 'grid' : 'none';
+      if (btn) btn.textContent = showAll ? `Focus Single Group` : `Show All 5 Groups Together`;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-list');
+      if (!container) return;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = QUIZ_QUESTIONS.map((qObj, qIdx) => {
+        const chosen = appState.quizAnswers[String(qIdx)];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === qObj.correct;
+        const hideCard = appState.filterMissed && (!hasAnswered || isCorrect);
+
+        const optionsHtml = qObj.options.map((optText, oIdx) => {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (oIdx === qObj.correct) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-incorrect';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})"><span class="quiz-opt-letter">${letters[oIdx]}.</span><span>${optText}</span></button>`;
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          const fbCls = isCorrect ? 'quiz-feedback is-correct' : 'quiz-feedback is-incorrect';
+          const statusWord = isCorrect ? `Correct` : `Review Needed`;
+          feedbackHtml = `<div class="${fbCls}"><strong>${statusWord}:</strong> ${qObj.rationale}</div>`;
+        }
+
+        return `<article class="quiz-card${hideCard ? ' is-hidden' : ''}" id="quiz-card-${qIdx}">
+          <div class="quiz-q-header">
+            <span class="kicker">Question ${String(qIdx + 1).padStart(2, '0')} · ${qObj.topic}</span>
+            ${hasAnswered ? `<span class="stamp-tag ${isCorrect ? 'is-green' : 'is-error'}">${isCorrect ? 'Mastered' : 'Incorrect'}</span>` : ''}
+          </div>
+          <div class="quiz-q-text">${qObj.q}</div>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+        </article>`;
+      }).join('');
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[String(qIdx)] = oIdx;
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function toggleMissedFilter() {
+      appState.filterMissed = !appState.filterMissed;
+      const btn = document.getElementById('btn-filter-missed');
+      if (btn) {
+        btn.setAttribute('aria-pressed', appState.filterMissed ? 'true' : 'false');
+        btn.textContent = appState.filterMissed ? `Show All Questions` : `Show Missed Only`;
+      }
+      renderQuiz();
+    }
+
+    function resetQuizAndProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Click again to confirm reset`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `Reset Quiz & Progress`;
+      }
+      appState.reviewedSlides = [];
+      appState.quizAnswers = {};
+      appState.filterMissed = false;
+      const filterBtn = document.getElementById('btn-filter-missed');
+      if (filterBtn) {
+        filterBtn.setAttribute('aria-pressed', 'false');
+        filterBtn.textContent = `Show Missed Only`;
+      }
+      renderQuiz();
+      updateProgressUI();
+      persistState();
+    }
+
+    function setupScrollSpy() {
+      if (typeof IntersectionObserver === 'undefined') return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target && entry.target.id) {
+            setActiveDeckNav(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      SLIDE_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    async function initStudyApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.reviewedSlides)) appState.reviewedSlides = saved.reviewedSlides;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.activeCarroll === 'string' && CARROLL_TIERS[saved.activeCarroll]) appState.activeCarroll = saved.activeCarroll;
+            if (typeof saved.activeStakeholder === 'string' && STAKEHOLDER_GROUPS[saved.activeStakeholder]) appState.activeStakeholder = saved.activeStakeholder;
+            if (typeof saved.showAllStakeholders === 'boolean') appState.showAllStakeholders = saved.showAllStakeholders;
+          }
+        } catch (err) {
+          // Proceed with fresh state
+        }
+      }
+
+      selectCarrollTier(appState.activeCarroll);
+      selectStakeholder(appState.activeStakeholder);
+      applyStakeholderViewMode();
+      renderQuiz();
+      updateProgressUI();
+      setActiveDeckNav(appState.activeSlide);
+      setupScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initStudyApp);
+  </script>
+</body>
+</html>
